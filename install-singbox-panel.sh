@@ -67,18 +67,18 @@ install_base_deps() {
   log "install base dependencies for $os"
   case "$os" in
     alpine)
-      run_timeout 240 apk add --no-cache ca-certificates openssl curl coreutils >/dev/null
+      run_timeout 240 apk add --no-cache bash ca-certificates openssl curl coreutils >/dev/null
       ;;
     debian)
       export DEBIAN_FRONTEND=noninteractive
       run_timeout 240 apt-get update -y >/dev/null
-      run_timeout 240 apt-get install -y ca-certificates openssl curl coreutils >/dev/null
+      run_timeout 240 apt-get install -y bash ca-certificates openssl curl coreutils >/dev/null
       ;;
     dnf)
-      run_timeout 240 dnf install -y ca-certificates openssl curl coreutils >/dev/null
+      run_timeout 240 dnf install -y bash ca-certificates openssl curl coreutils >/dev/null
       ;;
     yum)
-      run_timeout 240 yum install -y ca-certificates openssl curl coreutils >/dev/null
+      run_timeout 240 yum install -y bash ca-certificates openssl curl coreutils >/dev/null
       ;;
     *)
       command -v curl >/dev/null 2>&1 || fail "curl not found and unsupported OS"
