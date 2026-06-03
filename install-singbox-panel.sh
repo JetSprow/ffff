@@ -302,6 +302,8 @@ EOF
 
   sing-box check -c "$CONFIG_PATH" >/dev/null || fail "sing-box config check failed"
   printf '%s\n' "$link" > "$URI_FILE"
+  log "subscription URL generated"
+  printf 'SUBSCRIPTION_URL=%s\n' "$link"
 }
 
 setup_service() {
@@ -378,4 +380,5 @@ fi
 log "Sing-box deployed"
 log "config: $CONFIG_PATH"
 log "uri: $URI_FILE"
+printf 'SUBSCRIPTION_URL=%s\n' "$(cat "$URI_FILE")"
 cat "$URI_FILE"
